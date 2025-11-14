@@ -1081,40 +1081,48 @@ class AsoboMaterialDetail:
             return
 
         if blender_material.msfs_detail_color_texture is not None:
+            temp_mat = bpy.data.materials.new(name="temp_mat")
             result["detailColorTexture"] = MSFS2020_Material_IO.export_image(
-                blender_material,
+                temp_mat,
                 blender_material.msfs_detail_color_texture,
                 "DEFAULT",
                 export_settings,
             )
+            bpy.data.materials.remove(temp_mat)
             hasTexture = True
 
         if blender_material.msfs_detail_normal_texture is not None:
+            temp_mat = bpy.data.materials.new(name="temp_mat")
             result["detailNormalTexture"] = MSFS2020_Material_IO.export_image(
-                blender_material,
+                temp_mat,
                 blender_material.msfs_detail_normal_texture,
                 "NORMAL",
                 export_settings,
             )
+            bpy.data.materials.remove(temp_mat)
             hasTexture = True
             result["detailNormalTexture"].scale = blender_material.msfs_detail_normal_scale
 
         if blender_material.msfs_detail_occlusion_metallic_roughness_texture is not None:
+            temp_mat = bpy.data.materials.new(name="temp_mat")
             result["detailMetalRoughAOTexture"] = MSFS2020_Material_IO.export_image(
-                blender_material,
+                temp_mat,
                 blender_material.msfs_detail_occlusion_metallic_roughness_texture,
                 "DEFAULT",
                 export_settings,
             )
+            bpy.data.materials.remove(temp_mat)
             hasTexture = True
 
         if blender_material.msfs_blend_mask_texture is not None:
+            temp_mat = bpy.data.materials.new(name="temp_mat")
             result["blendMaskTexture"] = MSFS2020_Material_IO.export_image(
-                blender_material,
+                temp_mat,
                 blender_material.msfs_blend_mask_texture,
                 "DEFAULT",
                 export_settings,
             )
+            bpy.data.materials.remove(temp_mat)
             hasTexture = True
         
         if hasTexture:
